@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Register — LexBolton University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+        }
+        /* NAVBAR */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background-color: black;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: orange;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+        }
+        .nav-links a:last-child {
+            text-decoration: underline;
+        }
+        .nav-links a:hover {
+            color: antiquewhite;
+        }
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 30px;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: white;
+        }
+        .logo span {
+            color: orange;
+        }
+
+        /* PAGE WRAPPER */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+        }
+
+        /* AUTH CONTAINER */
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 950px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        /* LEFT SIDE */
+        .auth-left {
+            background-color: orange;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .auth-left .auth-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 35px;
+            letter-spacing: 4px;
+            color: white;
+            text-decoration: none;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        .auth-left .auth-logo span {
+            color: black;
+        }
+        .auth-left h2 {
+            font-size: 22px;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        .auth-left p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .auth-left-img {
+            font-size: 100px;
+            color: rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+        }
+
+        /* RIGHT SIDE */
+        .auth-right {
+            background-color: white;
+            padding: 50px 45px;
+        }
+
+        /* TABS */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 35px;
+            border-bottom: 2px solid #eee;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+        .auth-tab.active {
+            color: orange;
+            border-bottom: 3px solid orange;
+        }
+
+        /* USER TYPE TOGGLE */
+        .user-type {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .user-type-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            font-size: 13px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+        .user-type-btn.active {
+            border-color: orange;
+            color: orange;
+            background-color: rgba(255,165,0,0.05);
+        }
+
+        /* FORMS */
+        .auth-form {
+            display: none;
+        }
+        .auth-form.active {
+            display: block;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            font-size: 12px;
+            color: black;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bbb;
+            font-size: 14px;
+        }
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .input-wrapper input:focus {
+            border-color: orange;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .forgot-link {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 18px;
+        }
+        .forgot-link a {
+            font-size: 12px;
+            color: orange;
+            text-decoration: none;
+        }
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: orange;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 5px;
+        }
+        .auth-btn:hover {
+            background-color: black;
+        }
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #777;
+        }
+        .auth-switch a {
+            color: orange;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                padding: 15px 20px;
+                gap: 10px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+            .auth-left {
+                padding: 40px 20px;
+            }
+            .auth-right {
+                padding: 30px 20px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        /* Dropdown */
+.dropdown {
+    position: relative;
+}
+.dropdown > a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: black;
+    min-width: 250px;
+    border-top: 2px solid orange;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    z-index: 1000;
+    padding: 10px 0;
+}
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #ccc;
+    font-size: 13px;
+    font-weight: normal;
+    text-decoration: none;
+    transition: color 0.3s, padding-left 0.3s;
+    border-bottom: 1px solid #1a1a1a;
+}
+.dropdown-menu a:last-child {
+    border-bottom: none;
+    text-decoration: none;
+}
+.dropdown-menu a i {
+    color: orange;
+    font-size: 14px;
+    min-width: 16px;
+}
+.dropdown-menu a:hover {
+    color: orange;
+    padding-left: 28px;
+}
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Responsive dropdown */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        position: static;
+        border-top: none;
+        box-shadow: none;
+        padding: 0;
+        background-color: #111;
+        border-radius: 4px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="nav-bar">
+        <a href="index.html" class="logo">LEX<span>BOLTON</span><br>UNIVERSITY</a>
+        <div class="nav-links">
+            <a href="lexbolton.html">HOME</a>
+            <a href="about.html">INFORMATION</a>
+            <a href="contact.html">CONTACT</a>
+           <div class="dropdown">
+    <a href="#">DEPARTMENT FACULTIES <i class="fas fa-chevron-down" style="font-size:11px;"></i></a>
+    <div class="dropdown-menu">
+        <a href="faculty-computing.html"><i class="fas fa-laptop-code"></i> Computing & Technology</a>
+        <a href="faculty-medicine.html"><i class="fas fa-heartbeat"></i> Medicine & Health Sciences</a>
+        <a href="faculty-law.html"><i class="fas fa-balance-scale"></i> Law & Social Sciences</a>
+        <a href="faculty-business.html"><i class="fas fa-chart-line"></i> Business & Management</a>
+        <a href="faculty-science.html"><i class="fas fa-flask"></i> Pure & Applied Sciences</a>
+        <a href="faculty-arts.html"><i class="fas fa-paint-brush"></i> Arts & Humanities</a>
+    </div>
+</div>
+            <a href="portal.html">RESULT PORTAL</a>
+            <a href="signin.html">SIGN IN / REGISTER</a>
+        </div>
+    </nav>
+
+    <!-- AUTH WRAPPER -->
+    <div class="auth-wrapper">
+        <div class="auth-container">
+
+            <!-- LEFT SIDE -->
+            <div class="auth-left">
+                <div class="auth-left-img">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <a href="index.html" class="auth-logo">LEX<span>BOLTON</span><br>UNIVERSITY</a>
+                <h2>Welcome to LexBolton University Portal</h2>
+                <p>Sign in to access your results, course registration, timetable and all student services in one place.</p>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="auth-right">
+
+                <!-- TABS -->
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="switchTab('signin')">SIGN IN</div>
+                    <div class="auth-tab" onclick="switchTab('register')">REGISTER</div>
+                </div>
+
+                <!-- USER TYPE -->
+                <div class="user-type">
+                    <button class="user-type-btn active" onclick="switchUser(this)">
+                        <i class="fas fa-user-graduate"></i> STUDENT
+                    </button>
+                    <button class="user-type-btn" onclick="switchUser(this)">
+                        <i class="fas fa-chalkboard-teacher"></i> STAFF
+                    </button>
+                </div>
+
+                <!-- SIGN IN FORM -->
+                <div class="auth-form active" id="signin-form">
+                    <div class="form-group">
+                        <label>MATRIC / STAFF NUMBER</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" placeholder="e.g. LBU/2023/001">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>PASSWORD</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Enter your password">
+                        </div>
+                    </div>
+                    <div class="forgot-link">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button class="auth-btn">SIGN IN</button>
+                    <div class="auth-switch">
+                        Don't have an account?
+                        <a onclick="switchTab('register')">Register here</a>
+                    </div>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div class="auth-form" id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>FIRST NAME</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" placeholder="First name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>LAST NAME</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" placeholder="Last name">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>EMAIL ADDRESS</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>MATRIC / STAFF NUMBER</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" placeholder="e.g. LBU/2023/001">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>PASSWORD</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" placeholder="Password">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>CONFIRM PASSWORD</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" placeholder="Confirm password">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="auth-btn">CREATE ACCOUNT</button>
+                    <div class="auth-switch">
+                        Already have an account?
+                        <a onclick="switchTab('signin')">Sign in here</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Switch between Sign In and Register tabs
+        function switchTab(tab) {
+            // Remove active from all tabs and forms
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+
+            // Add active to selected tab and form
+            if (tab === 'signin') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('signin-form').classList.add('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('register-form').classList.add('active');
+            }
+        }
+
+        // Switch between Student and Staff
+        function switchUser(btn) {
+            document.querySelectorAll('.user-type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

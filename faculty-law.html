@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty of Law & Social Sciences — LexBolton University</title>
+        <link rel="icon" type="image/icon" href="myweb/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            background-color: white;
+        }
+        /* NAVBAR */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background-color: black;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: orange;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: orange;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: antiquewhite;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:last-child {
+            text-decoration: underline;
+        }
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 30px;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: white;
+        }
+        .logo span {
+            color: orange;
+        }
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown > a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: black;
+            min-width: 250px;
+            border-top: 2px solid orange;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #ccc;
+            font-size: 13px;
+            font-weight: normal;
+            text-decoration: none;
+            transition: color 0.3s, padding-left 0.3s;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+            text-decoration: none;
+        }
+        .dropdown-menu a i {
+            color: orange;
+            font-size: 14px;
+            min-width: 16px;
+        }
+        .dropdown-menu a:hover {
+            color: orange;
+            padding-left: 28px;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* PAGE HERO */
+        .page-hero {
+            margin-top: 100px;
+            background-color: black;
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,165,0,0.15) 0%, transparent 60%);
+        }
+        .page-hero i {
+            font-size: 60px;
+            color: orange;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .page-hero h1 {
+            font-size: 40px;
+            color: white;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .page-hero h1 span {
+            color: orange;
+        }
+        .page-hero p {
+            font-size: 15px;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        .breadcrumb {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: orange;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* ABOUT FACULTY */
+        .faculty-about {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 60px;
+            background-color: white;
+        }
+        .faculty-about-img {
+            flex: 1;
+        }
+        .faculty-about-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .faculty-about-text {
+            flex: 1;
+        }
+        .faculty-about-text h4 {
+            color: orange;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .faculty-about-text h2 {
+            font-size: 32px;
+            color: black;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        .faculty-about-text p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        /* COURSES SECTION */
+        .courses-section {
+            padding: 80px 60px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        .courses-section h2 {
+            font-size: 32px;
+            color: black;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .courses-section p.subtitle {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 50px;
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px 25px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid orange;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .course-card i {
+            font-size: 30px;
+            color: orange;
+            margin-bottom: 15px;
+        }
+        .course-card h3 {
+            font-size: 17px;
+            color: black;
+            margin-bottom: 10px;
+        }
+        .course-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        .course-duration {
+            display: inline-block;
+            font-size: 12px;
+            color: orange;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* REQUIREMENTS */
+        .requirements-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        .req-box {
+            padding: 70px 60px;
+        }
+        .req-box:first-child {
+            background-color: black;
+        }
+        .req-box:last-child {
+            background-color: orange;
+        }
+        .req-box h3 {
+            font-size: 24px;
+            color: white;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .req-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: orange;
+        }
+        .req-box:last-child h3::after {
+            background-color: black;
+        }
+        .req-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .req-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.6;
+        }
+        .req-list li i {
+            color: orange;
+            font-size: 14px;
+            margin-top: 2px;
+            min-width: 16px;
+        }
+        .req-box:last-child .req-list li {
+            color: rgba(0,0,0,0.85);
+        }
+        .req-box:last-child .req-list li i {
+            color: black;
+        }
+
+        /* LECTURERS */
+        .lecturers-section {
+            padding: 80px 60px;
+            background-color: white;
+            text-align: center;
+        }
+        .lecturers-section h2 {
+            font-size: 32px;
+            color: black;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .lecturers-section p.subtitle {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 50px;
+        }
+        .lecturers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .lecturer-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .lecturer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .lecturer-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: orange;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        .lecturer-avatar i {
+            font-size: 35px;
+            color: white;
+        }
+        .lecturer-card h4 {
+            font-size: 15px;
+            color: black;
+            margin-bottom: 5px;
+        }
+        .lecturer-card p {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        .lecturer-card span {
+            font-size: 12px;
+            color: orange;
+            font-weight: bold;
+        }
+
+        /* APPLY SECTION */
+        .apply-section {
+            padding: 80px 60px;
+            background-color: orange;
+            text-align: center;
+        }
+        .apply-section h2 {
+            font-size: 35px;
+            color: white;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+        .apply-section p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 35px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .apply-btn {
+            display: inline-block;
+            padding: 16px 50px;
+            background-color: black;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .apply-btn:hover {
+            background-color: white;
+            color: black;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                padding: 15px 20px;
+                gap: 10px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .page-hero {
+                padding: 40px 20px;
+            }
+            .page-hero h1 {
+                font-size: 26px;
+            }
+            .faculty-about {
+                flex-direction: column;
+                padding: 40px 20px;
+            }
+            .courses-section {
+                padding: 40px 20px;
+            }
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            .requirements-section {
+                grid-template-columns: 1fr;
+            }
+            .req-box {
+                padding: 40px 20px;
+            }
+            .lecturers-section {
+                padding: 40px 20px;
+            }
+            .lecturers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .apply-section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="nav-bar">
+        <a href="index.html" class="logo">LEX<span>BOLTON</span><br>UNIVERSITY</a>
+        <div class="nav-links">
+            <a href="lexbolton.html">HOME</a>
+            <a href="about.html">INFORMATION</a>
+            <a href="contact.html">CONTACT</a>
+            <div class="dropdown">
+                <a href="#">DEPARTMENT FACULTIES <i class="fas fa-chevron-down" style="font-size:11px;"></i></a>
+                <div class="dropdown-menu">
+                    <a href="faculty-computing.html"><i class="fas fa-laptop-code"></i> Computing & Technology</a>
+                    <a href="faculty-medicine.html"><i class="fas fa-heartbeat"></i> Medicine & Health Sciences</a>
+                    <a href="faculty-law.html"><i class="fas fa-balance-scale"></i> Law & Social Sciences</a>
+                    <a href="faculty-business.html"><i class="fas fa-chart-line"></i> Business & Management</a>
+                    <a href="faculty-science.html"><i class="fas fa-flask"></i> Pure & Applied Sciences</a>
+                    <a href="faculty-arts.html"><i class="fas fa-paint-brush"></i> Arts & Humanities</a>
+                </div>
+            </div>
+            <a href="portal.html">RESULT PORTAL</a>
+            <a href="signin.html">SIGN IN / REGISTER</a>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <i class="fas fa-balance-scale"></i>
+        <h1>Faculty of <span>Law & Social Sciences</span></h1>
+        <p>Producing fearless legal minds and social science experts who champion justice and shape society.</p>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &rsaquo;
+            <a href="#">Faculties</a> &rsaquo;
+            Law & Social Sciences
+        </div>
+    </div>
+
+    <!-- ABOUT FACULTY -->
+    <section class="faculty-about">
+        <div class="faculty-about-img">
+            <img src="myweb/photo3.jpg" alt="Faculty of Law">
+        </div>
+        <div class="faculty-about-text">
+            <h4>ABOUT THE FACULTY</h4>
+            <h2>Justice, Knowledge & Social Change</h2>
+            <p>The Faculty of Law & Social Sciences at LexBolton University is dedicated to producing graduates who understand the law, society and human behavior at the deepest level. We train lawyers, social scientists and policy experts who are ready to make a real difference in the world.</p>
+            <p>Our law programs are fully accredited by the Nigerian Bar Association and our graduates have gone on to become judges, senators, human rights advocates and top legal practitioners across Nigeria and beyond.</p>
+            <p>With a strong moot court program, legal aid clinic and experienced faculty members who are active practitioners in their fields, LexBolton Law School is a name that commands respect.</p>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="courses-section">
+        <h2>COURSES OFFERED</h2>
+        <p class="subtitle">Programs designed to produce justice champions and social change makers.</p>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <i class="fas fa-gavel"></i>
+                <h3>Law (LLB)</h3>
+                <p>A comprehensive legal education covering constitutional law, criminal law, commercial law and international law.</p>
+                <span class="course-duration">⏱ 5 Years — LLB</span>
+            </div>
+            <div class="course-card">
+                <i class="fas fa-vote-yea"></i>
+                <h3>Political Science</h3>
+                <p>Study government, power, public policy and international relations to understand how the world is governed.</p>
+                <span class="course-duration">⏱ 4 Years — B.Sc</span>
+            </div>
+            <div class="course-card">
+                <i class="fas fa-users"></i>
+                <h3>Sociology</h3>
+                <p>Explore human society, social behavior, culture and institutions to understand and solve social problems.</p>
+                <span class="course-duration">⏱ 4 Years — B.Sc</span>
+            </div>
+            <div class="course-card">
+                <i class="fas fa-globe-africa"></i>
+                <h3>International Relations</h3>
+                <p>Study diplomacy, global politics and international organizations that shape our interconnected world.</p>
+                <span class="course-duration">⏱ 4 Years — B.Sc</span>
+            </div>
+            <div class="course-card">
+                <i class="fas fa-search"></i>
+                <h3>Criminology</h3>
+                <p>Understand the causes of crime, criminal behavior and the justice system to help build safer communities.</p>
+                <span class="course-duration">⏱ 4 Years — B.Sc</span>
+            </div>
+            <div class="course-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Social Work</h3>
+                <p>Train to support vulnerable individuals and communities through professional social work practice.</p>
+                <span class="course-duration">⏱ 4 Years — B.Sc</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section class="requirements-section">
+        <div class="req-box">
+            <h3>ENTRY REQUIREMENTS</h3>
+            <ul class="req-list">
+                <li><i class="fas fa-check-circle"></i> Minimum of 5 credits in WAEC/NECO including English Language and Mathematics</li>
+                <li><i class="fas fa-check-circle"></i> Credit pass in Literature, Government or Economics</li>
+                <li><i class="fas fa-check-circle"></i> Minimum JAMB score of 180 and above</li>
+                <li><i class="fas fa-check-circle"></i> Post UTME screening score of 50% and above</li>
+                <li><i class="fas fa-check-circle"></i> Direct Entry candidates must have ND/HND in relevant social science fields</li>
+            </ul>
+        </div>
+        <div class="req-box">
+            <h3>CAREER OPPORTUNITIES</h3>
+            <ul class="req-list">
+                <li><i class="fas fa-briefcase"></i> Lawyer / Barrister & Solicitor</li>
+                <li><i class="fas fa-briefcase"></i> Judge / Magistrate</li>
+                <li><i class="fas fa-briefcase"></i> Diplomat / Foreign Service Officer</li>
+                <li><i class="fas fa-briefcase"></i> Policy Analyst</li>
+                <li><i class="fas fa-briefcase"></i> Criminologist / Investigator</li>
+                <li><i class="fas fa-briefcase"></i> Social Worker / NGO Director</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- LECTURERS -->
+    <section class="lecturers-section">
+        <h2>OUR LECTURERS</h2>
+        <p class="subtitle">Learn from experienced legal practitioners and social science scholars.</p>
+
+        <div class="lecturers-grid">
+            <div class="lecturer-card">
+                <div class="lecturer-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h4>Prof. Chukwuemeka Eze</h4>
+                <p>Dean of Faculty</p>
+                <span>PhD Constitutional Law</span>
+            </div>
+            <div class="lecturer-card">
+                <div class="lecturer-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h4>Dr. Blessing Okonkwo</h4>
+                <p>Head of Department</p>
+                <span>PhD International Law</span>
+            </div>
+            <div class="lecturer-card">
+                <div class="lecturer-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h4>Dr. Yemi Adeyemi</h4>
+                <p>Senior Lecturer</p>
+                <span>PhD Political Science</span>
+            </div>
+            <div class="lecturer-card">
+                <div class="lecturer-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h4>Mrs. Kemi Salako</h4>
+                <p>Lecturer</p>
+                <span>MSc Criminology</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPLY -->
+    <section class="apply-section">
+        <h2>READY TO JOIN US?</h2>
+        <p>Take the first step toward a world class education in Law & Social Sciences. Apply today and begin your journey to championing justice.</p>
+        <a href="signin.html" class="apply-btn">APPLY NOW</a>
+    </section>
+
+</body>
+</html>
